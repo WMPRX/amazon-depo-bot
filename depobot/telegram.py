@@ -47,7 +47,7 @@ class Telegram:
                 log(f"  ! Telegram {metod}: {r.status_code} {str(j.get('description'))[:150]}")
                 return None
             except (requests.RequestException, ValueError) as e:
-                log(f"  ! Telegram bağlantı hatası ({metod}): {e}")
+                log(f"  ! Telegram bağlantı hatası ({metod}): {str(e).replace(self.token, '***')[:200]}")
                 time.sleep(2 + deneme * 3)
         return None
 
