@@ -1,7 +1,10 @@
 {
   "ayarlar": {
     "kontrol_araligi_sn": 60,
-    "istekler_arasi_bekleme_sn": [2, 5],
+    "istekler_arasi_bekleme_sn": [
+      2,
+      5
+    ],
     "duraklatildi": false,
     "fiyat_dususunde_bildir": true,
     "min_fiyat_dususu_yuzde": 1,
@@ -10,28 +13,30 @@
     "resimli_bildirim": true,
     "arama_detay_limiti": 8,
     "arama_tekrar_kontrol_dk": 15,
-    "sessiz_saatler": {"aktif": false, "baslangic": "00:00", "bitis": "08:00"},
-    "gunluk_ozet": {"aktif": true, "saat": "09:00"},
+    "sessiz_saatler": {
+      "aktif": false,
+      "baslangic": "00:00",
+      "bitis": "08:00"
+    },
+    "gunluk_ozet": {
+      "aktif": true,
+      "saat": "09:00"
+    },
     "hata_bildirimi": true
   },
   "takip": [
-    {
-      "id": "a1b2c3",
-      "ad": "iPhone 18 Pro Max 512 GB",
-      "tur": "asin",
-      "asin": "B0HJ9ZP2TT",
-      "max_fiyat": 140000,
-      "min_indirim_yuzde": null,
-      "min_durum": 0,
-      "aktif": true
-    },
     {
       "id": "d4e5f6",
       "ad": "PlayStation 5",
       "tur": "arama",
       "arama": "playstation 5 konsol",
-      "icermeli": ["playstation 5"],
-      "icermemeli": ["kılıf", "stand"],
+      "icermeli": [
+        "playstation 5"
+      ],
+      "icermemeli": [
+        "kılıf",
+        "stand"
+      ],
       "max_fiyat": 25000,
       "min_durum": 3,
       "aktif": true
