@@ -94,6 +94,20 @@
       "min_durum": 0,
       "icermeli": [],
       "icermemeli": []
+    },
+    {
+      "id": "7cd496",
+      "aktif": true,
+      "eklenme": 1796839172,
+      "ad": "B0GP167528",
+      "tur": "asin",
+      "asin": "B0GP167528",
+      "arama": "",
+      "max_fiyat": null,
+      "min_indirim_yuzde": null,
+      "min_durum": 0,
+      "icermeli": [],
+      "icermemeli": []
     }
   ]
 }
