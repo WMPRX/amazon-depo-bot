@@ -14,7 +14,7 @@
     "arama_detay_limiti": 8,
     "arama_tekrar_kontrol_dk": 15,
     "sessiz_saatler": {
-      "aktif": false,
+      "aktif": true,
       "baslangic": "00:00",
       "bitis": "08:00"
     },
