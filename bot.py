@@ -40,11 +40,11 @@ def main() -> int:
     tg = Telegram()
     if args.test_telegram:
         cfg = config_yukle()
-        tg.gonder(
+        ok = tg.test(
             "✅ <b>Amazon Depo Bot bağlantı testi başarılı!</b>\n"
             f"📋 {len(cfg['takip'])} ürün takip listesinde.\nKomutlar için /yardim yazın."
         )
-        return 0
+        return 0 if ok else 1
 
     veri = Veri()
     amz = Amazon()
