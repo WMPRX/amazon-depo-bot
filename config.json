@@ -38,6 +38,20 @@
       "min_durum": 0,
       "icermeli": [],
       "icermemeli": []
+    },
+    {
+      "id": "8502a9",
+      "aktif": true,
+      "eklenme": 1796838449,
+      "ad": "Samsung Galaxy S26 Ultra",
+      "tur": "arama",
+      "asin": "",
+      "arama": "Samsung Galaxy S26 Ultra",
+      "max_fiyat": null,
+      "min_indirim_yuzde": null,
+      "min_durum": 0,
+      "icermeli": [],
+      "icermemeli": []
     }
   ]
 }
