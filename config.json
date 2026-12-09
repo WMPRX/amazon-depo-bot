@@ -83,8 +83,6 @@
     },
     {
       "id": "7fea19",
-      "aktif": true,
-      "eklenme": 1796839763,
       "ad": "s26 ultra, 512GB",
       "tur": "arama",
       "asin": "",
@@ -93,7 +91,9 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": true,
+      "eklenme": 1796839763
     }
   ]
 }
