@@ -24,22 +24,5 @@
     },
     "hata_bildirimi": true
   },
-  "takip": [
-    {
-      "id": "d4e5f6",
-      "ad": "PlayStation 5",
-      "tur": "arama",
-      "arama": "playstation 5 konsol",
-      "icermeli": [
-        "playstation 5"
-      ],
-      "icermemeli": [
-        "kılıf",
-        "stand"
-      ],
-      "max_fiyat": 25000,
-      "min_durum": 3,
-      "aktif": true
-    }
-  ]
+  "takip": []
 }
