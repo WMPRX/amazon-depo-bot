@@ -66,6 +66,20 @@
       "min_durum": 0,
       "icermeli": [],
       "icermemeli": []
+    },
+    {
+      "id": "080a3f",
+      "aktif": true,
+      "eklenme": 1796839117,
+      "ad": "B0GP16PX57",
+      "tur": "asin",
+      "asin": "B0GP16PX57",
+      "arama": "",
+      "max_fiyat": null,
+      "min_indirim_yuzde": null,
+      "min_durum": 0,
+      "icermeli": [],
+      "icermemeli": []
     }
   ]
 }
