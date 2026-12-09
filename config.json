@@ -27,8 +27,6 @@
   "takip": [
     {
       "id": "e4ce38",
-      "aktif": true,
-      "eklenme": 1796838390,
       "ad": "Samsung Galaxy S26 Ultra",
       "tur": "arama",
       "asin": "",
@@ -37,12 +35,12 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": true,
+      "eklenme": 1796838390
     },
     {
       "id": "8502a9",
-      "aktif": true,
-      "eklenme": 1796838449,
       "ad": "Samsung Galaxy S26 Ultra",
       "tur": "arama",
       "asin": "",
@@ -51,12 +49,12 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": true,
+      "eklenme": 1796838449
     },
     {
       "id": "af94f8",
-      "aktif": true,
-      "eklenme": 1796838669,
       "ad": "B0GP1N79NS",
       "tur": "asin",
       "asin": "B0GP1N79NS",
@@ -65,12 +63,12 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": false,
+      "eklenme": 1796838669
     },
     {
       "id": "080a3f",
-      "aktif": true,
-      "eklenme": 1796839117,
       "ad": "B0GP16PX57",
       "tur": "asin",
       "asin": "B0GP16PX57",
@@ -79,12 +77,12 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": true,
+      "eklenme": 1796839117
     },
     {
       "id": "c4fbe5",
-      "aktif": true,
-      "eklenme": 1796839141,
       "ad": "B0GP18SY7K",
       "tur": "asin",
       "asin": "B0GP18SY7K",
@@ -93,12 +91,12 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": true,
+      "eklenme": 1796839141
     },
     {
       "id": "7cd496",
-      "aktif": true,
-      "eklenme": 1796839172,
       "ad": "B0GP167528",
       "tur": "asin",
       "asin": "B0GP167528",
@@ -107,7 +105,9 @@
       "min_indirim_yuzde": null,
       "min_durum": 0,
       "icermeli": [],
-      "icermemeli": []
+      "icermemeli": [],
+      "aktif": true,
+      "eklenme": 1796839172
     }
   ]
 }
