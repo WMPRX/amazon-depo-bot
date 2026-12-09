@@ -2,24 +2,29 @@ name: Amazon Depo Bot
 
 on:
   schedule:
-    # Her saat başı tetiklenir. Bir önceki çalışma bitmeden yenisi kuyrukta bekler,
-    # böylece bot kesintisiz (yaklaşık 7/24) çalışır.
+    # Her saat tetiklenir. Önceki çalışma bitmeden yenisi kuyrukta bekler;
+    # böylece bot kesintisiz (7/24) çalışır.
     - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
+      mod:
+        description: "Çalışma modu"
+        type: choice
+        options: [izle, test]
+        default: izle
       sure:
         description: "Kaç dakika çalışsın (en fazla 350)"
         default: "345"
 
 permissions:
-  contents: write   # state.json'u repoya geri yazmak için
+  contents: write   # config.json (main) ve bot verileri (data dalı) için
 
 concurrency:
-  group: amazon-depo-bot
+  group: amazon-depo-bot-${{ github.event.inputs.mod || 'izle' }}
   cancel-in-progress: false
 
 jobs:
-  izle:
+  bot:
     runs-on: ubuntu-latest
     timeout-minutes: 358
     steps:
@@ -32,7 +37,15 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Telegram testi
+        if: github.event.inputs.mod == 'test'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py --test-telegram
+
       - name: Botu çalıştır
+        if: github.event.inputs.mod != 'test'
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
