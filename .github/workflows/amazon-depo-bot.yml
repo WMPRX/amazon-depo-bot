@@ -1,0 +1,39 @@
+name: Amazon Depo Bot
+
+on:
+  schedule:
+    # Her saat başı tetiklenir. Bir önceki çalışma bitmeden yenisi kuyrukta bekler,
+    # böylece bot kesintisiz (yaklaşık 7/24) çalışır.
+    - cron: "7 * * * *"
+  workflow_dispatch:
+    inputs:
+      sure:
+        description: "Kaç dakika çalışsın (en fazla 350)"
+        default: "345"
+
+permissions:
+  contents: write   # state.json'u repoya geri yazmak için
+
+concurrency:
+  group: amazon-depo-bot
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Botu çalıştır
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python bot.py --sure "${{ github.event.inputs.sure || '345' }}"

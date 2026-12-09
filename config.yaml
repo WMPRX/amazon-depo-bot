@@ -1,0 +1,35 @@
+# =============================================================
+#  Amazon Depo Takip Botu - Ayarlar
+#  Bu dosyayı GitHub üzerinden düzenleyip kaydetmeniz yeterli.
+# =============================================================
+
+ayarlar:
+  kontrol_araligi_sn: 60            # Her tur arasında kaç saniye beklensin
+  istekler_arasi_bekleme_sn: [2, 5] # Amazon'a art arda istekler arası rastgele bekleme
+  fiyat_dususunde_bildir: true      # Bilinen bir Depo teklifinin fiyatı düşerse de haber ver
+  ilk_calistirmada_mevcutlari_bildir: true  # İlk çalıştırmada şu an Depo'da olanları da bildir
+  arama_detay_limiti: 8             # "arama" takiplerinde her turda en fazla kaç ürün detaylı incelensin
+  arama_tekrar_kontrol_dk: 15       # Arama sonucundaki bir ürünün teklifleri en sık kaç dk'da bir yeniden kontrol edilsin
+
+# -------------------------------------------------------------
+#  TAKİP LİSTESİ
+#  1) asin  : Belirli bir ürün. ASIN, ürün linkindeki /dp/XXXXXXXXXX kısmıdır.
+#             Örn: https://www.amazon.com.tr/dp/B0HJ9ZP2TT  ->  asin: B0HJ9ZP2TT
+#  2) arama : Amazon Depo içinde anahtar kelime araması.
+#  Ortak seçenekler:
+#     ad          : Bildirimde görünecek isim
+#     max_fiyat   : Bu fiyatın (TL) üstündeki teklifleri bildirme
+#     icermeli    : (arama) başlıkta MUTLAKA geçmesi gereken kelimeler
+#     icermemeli  : (arama) başlıkta geçerse elenecek kelimeler
+#     aktif       : false yaparsanız geçici olarak durur
+# -------------------------------------------------------------
+takip:
+  - ad: "iPhone 18 Pro Max 512 GB"
+    asin: B0HJ9ZP2TT
+    max_fiyat: 140000
+
+  - ad: "PlayStation 5"
+    arama: "playstation 5 konsol"
+    icermeli: ["playstation 5"]
+    icermemeli: ["kılıf", "stand", "kumanda şarj"]
+    max_fiyat: 25000
