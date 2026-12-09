@@ -393,7 +393,7 @@ html, body { overflow-x: hidden; }
       </div>
       <div class="form-grid">
         <label class="f full" data-for="asin"><span>Amazon linki veya ASIN</span><input class="inp" name="link" placeholder="https://www.amazon.com.tr/dp/B0XXXXXXXX"><span class="h" id="asinHint">Ürün sayfasının linkini yapıştırın.</span></label>
-        <label class="f full" data-for="arama"><span>Arama kelimesi</span><input class="inp" name="arama" placeholder="ör. playstation 5 konsol"><span class="h">Amazon Depo içinde bu kelimeyle arama yapılır.</span></label>
+        <label class="f full" data-for="arama"><span>Arama kelimesi</span><input class="inp" name="arama" placeholder="ör. playstation 5 konsol"><span class="h">Amazon Depo içinde bu kelimeyle arama yapılır. Sadece başlığında bu kelimelerin <b>hepsi</b> geçen ürünler bildirilir.</span></label>
         <label class="f full"><span>Görünen ad</span><input class="inp" name="ad" placeholder="Bildirimde görünecek isim (boş bırakılabilir)"></label>
         <label class="f"><span>Maksimum fiyat</span><div class="suffix" data-s="TL"><input class="inp" name="max_fiyat" type="number" min="0" step="1" placeholder="Sınırsız"></div></label>
         <label class="f"><span>En az indirim (sıfırına göre)</span><div class="suffix" data-s="%"><input class="inp" name="min_indirim_yuzde" type="number" min="0" max="95" placeholder="Fark etmez"></div></label>
@@ -401,7 +401,7 @@ html, body { overflow-x: hidden; }
           <select class="inp" name="min_durum">
             <option value="0">Hepsi</option><option value="1">Kabul Edilebilir ve üstü</option><option value="2">İyi ve üstü</option><option value="3">Çok İyi ve üstü</option><option value="4">Sadece Yeni Gibi</option>
           </select></label>
-        <label class="f" data-for="arama"><span>Başlıkta mutlaka geçsin</span><input class="inp" name="icermeli" placeholder="virgülle ayırın"></label>
+        <label class="f" data-for="arama"><span>Başlıkta mutlaka geçsin</span><input class="inp" name="icermeli" placeholder="boşsa: arama kelimelerinin hepsi"></label>
         <label class="f" data-for="arama"><span>Başlıkta geçmesin</span><input class="inp" name="icermemeli" placeholder="kılıf, stand"></label>
       </div>
     </div>

@@ -93,6 +93,8 @@ class KomutIsleyici:
             mxf = fiyat_parse(mx)
 
             def f(cfg):
+                if any(x.get("tur") == "arama" and x.get("arama", "").lower() == kelime.lower() for x in cfg["takip"]):
+                    return
                 cfg["takip"].append(takip_normalize({"ad": kelime, "tur": "arama", "arama": kelime,
                                                      "icermeli": [], "max_fiyat": mxf, "eklenme": ts()}))
             config_degistir(f, f"Arama takibi eklendi: {kelime}")

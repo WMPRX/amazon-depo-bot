@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import random
+import re
 import time
+import unicodedata
 
 from .amazon import Amazon, Teklif, UrunTeklifleri
 from .store import Veri
@@ -217,11 +219,23 @@ class Kontrolcu:
 
 
 # --------------------------------------------------------------------------- #
+def norm(s: str) -> str:
+    """Büyük/küçük harf, Türkçe karakter ve noktalama farklarını yok sayar."""
+    s = unicodedata.normalize("NFKD", str(s).replace("İ", "i").replace("I", "ı").lower())
+    s = "".join(c for c in s if not unicodedata.combining(c)).replace("ı", "i")
+    return " ".join(re.sub(r"[^\w]+", " ", s).split())
+
+
 def kelime_filtresi(baslik: str, takip: dict) -> bool:
-    b = baslik.lower()
-    if any(str(k).lower() not in b for k in takip.get("icermeli") or [] if str(k).strip()):
+    b = f" {norm(baslik)} "
+    icermeli = [norm(k) for k in takip.get("icermeli") or [] if norm(k)]
+    if not icermeli and takip.get("tur") == "arama":
+        # Filtre boşsa: arama kelimelerinin HEPSİ başlıkta geçmeli
+        # (Amazon araması gevşek; "galaxy s26 ultra" için iPhone da döndürebiliyor)
+        icermeli = norm(takip.get("arama", "")).split()
+    if any(k not in b for k in icermeli):
         return False
-    if any(str(k).lower() in b for k in takip.get("icermemeli") or [] if str(k).strip()):
+    if any(k in b for k in (norm(k) for k in takip.get("icermemeli") or []) if k):
         return False
     return True
 

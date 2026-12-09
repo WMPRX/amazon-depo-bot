@@ -575,6 +575,7 @@ async function saveEdit(e) {
       if (id) { const x = c.takip.find(x => x.id === id); if (x) Object.assign(x, item); }
       else {
         if (t === "asin" && c.takip.some(x => x.asin === asin)) throw new Error("Bu ürün zaten takip listesinde.");
+        if (t === "arama" && c.takip.some(x => x.tur === "arama" && (x.arama || "").toLowerCase() === item.arama.toLowerCase())) throw new Error("Bu arama zaten takip listesinde.");
         c.takip.push({ id: rid(), aktif: true, eklenme: Math.floor(Date.now() / 1000), ...item });
       }
     }, id ? `Takip düzenlendi: ${item.ad}` : `Takip eklendi: ${item.ad}`);

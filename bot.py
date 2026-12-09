@@ -70,7 +70,8 @@ def main() -> int:
                 log(f"===== Tur {st['tur']} =====")
                 ilk = not veri.state.get("ilk_kurulum_bitti")
                 kontrol.sessiz_mod = ilk and not ayarlar.get("ilk_calistirmada_mevcutlari_bildir", True)
-                kontrol.tur(cfg)
+                if kontrol.tur(cfg):
+                    veri.kaydet(push=True)  # yeniden başlarsa aynı bildirimi tekrar atmasın
                 veri.state["ilk_kurulum_bitti"] = True
                 kontrol.sessiz_mod = False
                 kontrol.gunluk_ozet(cfg)
