@@ -1,6 +1,6 @@
 {
   "ayarlar": {
-    "kontrol_araligi_sn": 60,
+    "kontrol_araligi_sn": 300,
     "istekler_arasi_bekleme_sn": [
       2,
       5
