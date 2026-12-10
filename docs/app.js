@@ -265,6 +265,7 @@ function renderWatches() {
     if (+t.min_durum) chips.push(h("span", { class: "chip" }, DURUM[t.min_durum]));
     (t.icermeli || []).forEach(k => k && chips.push(h("span", { class: "chip" }, "+" + k)));
     (t.icermemeli || []).forEach(k => k && chips.push(h("span", { class: "chip" }, "−" + k)));
+    if (d.bildirildi && S.cfg?.ayarlar?.urun_basina_tek_bildirim) chips.push(h("span", { class: "chip acc", title: "Tek bildirim açık: bu ürün için tekrar bildirim gelmez (/sifirla ile açılır)" }, "🔕 Bildirildi " + ago(d.bildirildi)));
     if (d.hata) chips.push(h("span", { class: "chip bad", title: d.hata }, "⚠ hata"));
 
     let priceCol;
@@ -489,6 +490,8 @@ function renderSettings() {
       num("arama_detay_limiti", "Arama başına incelenen ürün", "Kelime takiplerinde her turda en fazla bu kadar ürünün teklifleri açılır.", "adet", 1, 30),
       num("arama_tekrar_kontrol_dk", "Arama sonucu yenileme", "Aynı arama sonucunun teklifleri en sık bu aralıkla yeniden kontrol edilir.", "dk", 1, 240)),
     h("div", { class: "card" }, h("h3", {}, "Bildirimler"),
+      tog("urun_basina_tek_bildirim", "Aynı ürün için tek bildirim", "Bir ürün bir kez bildirildikten sonra yeni teklif, fiyat düşüşü veya satıldı bildirimi gelmez. Telegram'da /sifirla ile tekrar açılabilir."),
+      num("tek_bildirim_sifirlama_gun", "Tekrar bildirim süresi", "Tek bildirim açıkken bu kadar gün sonra aynı ürün tekrar bildirilebilir. 0 = asla.", "gün", 0, 365),
       tog("fiyat_dususunde_bildir", "Fiyat düşüşünde bildir", "Bilinen bir Depo teklifinin fiyatı düşerse haber ver."),
       num("min_fiyat_dususu_yuzde", "En az düşüş oranı", "Bu orandan küçük düşüşleri bildirme.", "%", 0, 90),
       tog("tukendiginde_bildir", "Satıldığında bildir", "Bildirilen bir Depo teklifi kalkınca sessiz mesaj gönder."),

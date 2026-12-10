@@ -15,6 +15,7 @@ Tamamen **GitHub** üzerinde çalışır: bot **GitHub Actions**'ta, yönetim pa
 
 **Bildirimler**
 - 🖼 Ürün fotoğraflı bildirim: durum, Depo notu ("ambalaj hasarlı" vb.), fiyat, sıfır fiyatı ve **% indirim**.
+- 🔕 **Aynı ürün için tek bildirim** (varsayılan açık): bir ürün bir kez bildirilir; istenirse X gün sonra tekrar.
 - 📉 **Fiyat düşüşü** bildirimi (en az % düşüş oranı ayarlanabilir), isteğe bağlı **satıldı** bildirimi.
 - 🔘 Bildirim altında butonlar: *Amazon'da aç*, *Takibi bırak*, *Duraklat*, *Bu ürünü ayrıca takip et*.
 - 🌙 **Sessiz saatler** (gece bildirimleri titreşimsiz), ☀️ **günlük özet**, ⚠️ uzun süreli hata uyarısı.
@@ -64,6 +65,7 @@ Bot her saat otomatik tetiklenir; bir çalışma ~5,75 saat sürer ve biter bitm
 | `/fiyat <no> <tutar>` | Maksimum fiyatı değiştir (`0` = sınırsız) |
 | `/kontrol <link veya no>` | Bir ürünün Depo tekliflerini hemen kontrol et |
 | `/gecmis <no>` | Fiyat geçmişi |
+| `/sifirla <no>` | "Tek bildirim" açıkken ürünün tekrar bildirilmesine izin ver |
 | `/durum` | Botun durumu |
 | `/durdur` · `/devam` | Kontrolleri duraklat / sürdür |
 

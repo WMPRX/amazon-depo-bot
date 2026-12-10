@@ -18,6 +18,7 @@ KOMUTLAR = [
     ("fiyat", "Max fiyat ayarla: /fiyat <no> <tutar>"),
     ("kontrol", "Bir ürünü hemen kontrol et: /kontrol <link veya ASIN>"),
     ("gecmis", "Fiyat geçmişi: /gecmis <no>"),
+    ("sifirla", "Ürünün tekrar bildirilmesine izin ver: /sifirla <no>"),
     ("durum", "Botun durumu"),
     ("durdur", "Bildirimleri duraklat"),
     ("devam", "Bildirimleri sürdür"),

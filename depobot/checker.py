@@ -21,6 +21,11 @@ class Kontrolcu:
         self.tg = tg
         self.veri = veri
         self.sessiz_mod = False  # ilk kurulumda mevcutları bildirmemek için
+        bu = self.veri.state.setdefault("bildirilen_urunler", {})
+        if not bu:  # özellik öncesi bildirilmiş ürünleri de say
+            for b in reversed(self.veri.bildirimler):
+                if b.get("tip") in ("yeni", "dusus") and b.get("asin"):
+                    bu[b["asin"]] = {"ts": b["ts"], "takip": ""}
 
     # ------------------------------------------------------------------ #
     def bekle(self, ayarlar: dict) -> None:
@@ -77,7 +82,9 @@ class Kontrolcu:
             depo_en_dusuk=u.depo_en_dusuk, yeni_en_dusuk=u.yeni_en_dusuk,
             teklifler=[{"durum": t.durum, "fiyat": t.fiyat, "aciklama": t.aciklama} for t in u.depo][:10],
         )
-        return self._degerlendir(u, takip, ayarlar)
+        n = self._degerlendir(u, takip, ayarlar)
+        durum["bildirildi"] = (self.veri.state.get("bildirilen_urunler", {}).get(u.asin) or {}).get("ts")
+        return n
 
     def _arama_kontrol(self, takip: dict, ayarlar: dict, durum: dict) -> int:
         kelime = takip["arama"]
@@ -113,7 +120,7 @@ class Kontrolcu:
         teklifler_st = self.veri.state["teklifler"]
         gonderilen = 0
         mevcut_keyler = set()
-        for t in u.depo:
+        for t in sorted(u.depo, key=lambda x: x.fiyat or 1e15):
             key = f"{t.asin}|{t.teklif_id}"
             mevcut_keyler.add(key)
             uygun, neden = filtre_uygun(t, u, takip)
@@ -144,7 +151,7 @@ class Kontrolcu:
         # Artık listede olmayan (satılan) teklifler
         for key in [k for k in teklifler_st if k.startswith(u.asin + "|") and k not in mevcut_keyler]:
             eski = teklifler_st.pop(key)
-            if eski.get("bildirildi") and ayarlar.get("tukendiginde_bildir"):
+            if eski.get("bildirildi") and ayarlar.get("tukendiginde_bildir") and not ayarlar.get("urun_basina_tek_bildirim"):
                 self.tg.gonder(
                     f"❌ <b>Amazon Depo teklifi kalktı</b>\n📦 {html_escape(eski.get('baslik', u.asin))}\n"
                     f"💰 Son fiyat: {fiyat_str(eski.get('fiyat'))}",
@@ -155,6 +162,14 @@ class Kontrolcu:
 
     def _bildir(self, tip: str, t: Teklif, u: UrunTeklifleri, takip: dict, ayarlar: dict,
                 eski_fiyat: float | None = None) -> int:
+        bu = self.veri.state.setdefault("bildirilen_urunler", {})
+        if ayarlar.get("urun_basina_tek_bildirim"):
+            onceki = bu.get(t.asin)
+            gun = float(ayarlar.get("tek_bildirim_sifirlama_gun") or 0)
+            if onceki and (gun <= 0 or ts() - onceki["ts"] < gun * 86400):
+                log(f"  · {t.asin} daha önce bildirildi; tek bildirim ayarı nedeniyle atlandı")
+                return 0
+        bu[t.asin] = {"ts": ts(), "takip": takip["id"]}
         self._kaydet_bildirim(tip, t.asin, t.baslik, t.fiyat, eski_fiyat, t.durum, takip, u.resim)
         if self.sessiz_mod:
             return 0

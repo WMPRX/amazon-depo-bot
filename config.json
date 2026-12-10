@@ -6,6 +6,8 @@
       5
     ],
     "duraklatildi": false,
+    "urun_basina_tek_bildirim": true,
+    "tek_bildirim_sifirlama_gun": 0,
     "fiyat_dususunde_bildir": true,
     "min_fiyat_dususu_yuzde": 1,
     "tukendiginde_bildir": false,

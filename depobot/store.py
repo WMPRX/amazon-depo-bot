@@ -24,6 +24,8 @@ VARSAYILAN_AYARLAR = {
     "kontrol_araligi_sn": 60,
     "istekler_arasi_bekleme_sn": [2, 5],
     "duraklatildi": False,
+    "urun_basina_tek_bildirim": True,
+    "tek_bildirim_sifirlama_gun": 0,
     "fiyat_dususunde_bildir": True,
     "min_fiyat_dususu_yuzde": 1,
     "tukendiginde_bildir": False,

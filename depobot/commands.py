@@ -130,6 +130,21 @@ class KomutIsleyici:
             t = self._no_ile(arg)
             asin = (t or {}).get("asin") or asin_bul(arg)
             cevap(self._gecmis(asin) if asin else "Kullanım: <code>/gecmis 1</code>")
+        elif komut == "sifirla":
+            t = self._no_ile(arg)
+            asin = (t or {}).get("asin") or asin_bul(arg)
+            bu = self.veri.state.setdefault("bildirilen_urunler", {})
+            if t and t["tur"] == "arama":
+                silinen = [a for a, v in bu.items() if v.get("takip") == t["id"]]
+            elif asin:
+                silinen = [asin] if asin in bu else []
+            else:
+                return cevap("Kullanım: <code>/sifirla 1</code> (numara için /liste)")
+            for a in silinen:
+                bu.pop(a, None)
+            ad = html_escape((t or {}).get("ad") or asin)
+            cevap(f"🔔 <b>{ad}</b> için bildirim kaydı sıfırlandı; Depo'ya düşerse tekrar bildirilecek."
+                  if silinen else f"ℹ️ <b>{ad}</b> için henüz bildirim kaydı yok.")
         elif komut == "durum":
             cevap(self._durum())
         elif komut in ("durdur", "devam"):
