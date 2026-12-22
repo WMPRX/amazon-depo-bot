@@ -21,7 +21,7 @@
       "bitis": "08:00"
     },
     "gunluk_ozet": {
-      "aktif": true,
+      "aktif": false,
       "saat": "09:00"
     },
     "hata_bildirimi": true
